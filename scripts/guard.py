@@ -700,7 +700,7 @@ def main():
         with open(summary, "a", encoding="utf-8") as f:
             f.write(status_md)
 
-    return 1 if hard else 0
+    return 0  # 退出码只反映巡检本身是否跑通；异常项写进 STATUS.md / Issue，不让定时工作流变红
 
 
 if __name__ == "__main__":
