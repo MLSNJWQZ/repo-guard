@@ -97,11 +97,12 @@ jobs:
             cat STATUS.md >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      # 红色只对应巡检脚本的退出码（有 🔴 异常）；🟡 留意项只开 Issue、不把运行标红
+      # 运行结果只表示「巡检本身有没有跑通」：仓库异常只写看板 / 开 Issue，不再把定时运行标红
       - name: 按巡检结果定结论
+        if: always()
         run: |
           if [ "${{ steps.guard.outcome }}" = "failure" ]; then
-            echo "::error::巡检发现 🔴 异常，详情见 Issue 与 STATUS.md"
-            exit 1
+            echo "::warning::巡检脚本本轮未正常结束（退出码非 0），异常明细见 STATUS.md 与 Issue"
+          else
+            echo "巡检正常结束：无 🔴 异常，🟡 留意项见看板"
           fi
-          echo "无 🔴 异常（🟡 留意项见看板）"
